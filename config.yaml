@@ -1,0 +1,27 @@
+# 请替换为你的MCP_ENDPOINT
+mcp_endpoint: wss://api.xiaozhi.me/mcp/?token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgyMzU2MCwiYWdlbnRJZCI6MTQ4MjY4OCwiZW5kcG9pbnRJZCI6ImFnZW50XzE0ODI2ODgiLCJwdXJwb3NlIjoibWNwLWVuZHBvaW50IiwiaWF0IjoxNzcxMTYxNzU1LCJleHAiOjE4MDI3MTkzNTV9.S-4wqWiMFfhtmf3j3ifAJ3ZX8i_ugvif6J2rVj5Riz2xjJ248FLJ6mFb2rF-RkjD4oIUsUT-P21UlED386nTww
+selected_module:
+  # 视觉语言大模型
+  VLLM: ChatGLMVLLM
+
+VLLM:
+  QwenVLVLLM:
+    type: openai
+    # qwen3-max是阿里云的多模态视觉语言大模型
+    model_name: qwen3-max
+    url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    # 可在这里找到你的api key https://bailian.console.aliyun.com/?apiKey=1#/api-key
+    api_key: 你的api_key
+  OpenRouterVLLM:
+    type: openai
+    # qwen3-max是阿里云的多模态视觉语言大模型
+    model_name: google/gemini-3-pro-preview
+    url: https://openrouter.ai/api/v1
+    # 可在这里找到你的api key https://openrouter.ai/settings/keys
+    api_key: 你的api_key
+  ChatGLMVLLM:
+    type: openai
+    model_name: autoglm-phone
+    url: https://open.bigmodel.cn/api/paas/v4/
+    # 可在这里找到你的api key https://bigmodel.cn/usercenter/proj-mgmt/apikeys
+    api_key: 79783c8050264b1ead88429ac81c78dc.9IefF6Jjs4NSxvmk

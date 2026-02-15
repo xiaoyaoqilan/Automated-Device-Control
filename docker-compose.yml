@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  xiaozhi-autoglm-mcp:
+    build: .
+    container_name: xiaozhi-autoglm-mcp
+    restart: unless-stopped
+    network_mode: host  # 使用主机网络，以便访问 ADB 设备
+    volumes:
+      - .:/app
+      - ./config:/app/config
+    environment:
+      - PHONE_AGENT_DEVICE_ID=${PHONE_AGENT_DEVICE_ID:-127.0.0.1:5557}
+      - PHONE_AGENT_BASE_URL=${PHONE_AGENT_BASE_URL:-https://open.bigmodel.cn/api/paas/v4/}
+      - PHONE_AGENT_MODEL=${PHONE_AGENT_MODEL:-autoglm-phone}
+      - PHONE_AGENT_API_KEY=${PHONE_AGENT_API_KEY}
+    devices:
+      - /dev/bus/usb:/dev/bus/usb  # 挂载 USB 设备，以便连接手机
+    command: python mcp_pipe.py mobile_agent_server.py
+
+  # 可选：添加 ADB 服务器
+  adb-server:
+    image: sorccu/adb
+    container_name: adb-server
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+    command: adb -a nodaemon server
